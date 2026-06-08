@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Be My Valentine?</title>
+<title>بنين ❤️</title>
 
 <style>
 *{
@@ -18,70 +18,67 @@ height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-background:linear-gradient(to bottom,#f8dfe5,#f9ebd8);
+background:linear-gradient(to bottom,#ffe4ec,#fff0dc);
 overflow:hidden;
 }
 
 .card{
 width:90%;
-max-width:400px;
-background:white;
-border-radius:30px;
+max-width:420px;
+background:#fff;
 padding:30px;
+border-radius:30px;
 text-align:center;
-box-shadow:0 10px 30px rgba(0,0,0,.08);
+box-shadow:0 10px 30px rgba(0,0,0,.1);
 }
 
 .cat{
 width:220px;
-margin-bottom:25px;
+max-width:100%;
+margin-bottom:20px;
 }
 
 h1{
-color:#ff5d88;
-font-size:42px;
-margin-bottom:30px;
+font-size:40px;
+color:#ff4f7b;
+margin-bottom:25px;
 }
 
 .buttons{
+display:flex;
+justify-content:center;
+gap:15px;
 position:relative;
-height:100px;
+height:80px;
 }
 
 button{
 border:none;
+padding:15px 35px;
+font-size:26px;
+border-radius:50px;
 cursor:pointer;
-font-size:28px;
-border-radius:999px;
-padding:18px 40px;
-transition:.3s;
+transition:.2s;
 }
 
 #yes{
 background:#ff4f7b;
 color:white;
-box-shadow:0 10px 25px rgba(255,79,123,.35);
-}
-
-#yes:hover{
-transform:scale(1.05);
 }
 
 #no{
-background:#e7e7e7;
-position:absolute;
-right:20px;
-top:0;
+background:#e8e8e8;
+color:#333;
 }
 
-#message{
+#result{
 display:none;
 }
 
-#message h2{
-color:#ff5d88;
-font-size:34px;
+#result h2{
+font-size:32px;
 line-height:1.8;
+color:#ff4f7b;
 }
 </style>
 </head>
@@ -90,8 +87,10 @@ line-height:1.8;
 
 <div class="card" id="question">
 
-<img class="cat"
-src="https://media.tenor.com/4X6A0hN0wKAAAAAC/cute-cat.gif">
+<img
+class="cat"
+src="https://media.tenor.com/4X6A0hN0wKAAAAAC/cute-cat.gif"
+alt="cat">
 
 <h1>بنين، اتحبيني لو لا؟ 💕</h1>
 
@@ -102,14 +101,16 @@ src="https://media.tenor.com/4X6A0hN0wKAAAAAC/cute-cat.gif">
 
 </div>
 
-<div class="card" id="message">
+<div class="card" id="result">
 
-<img class="cat"
-src="https://media.tenor.com/sSsx3z8T8WQAAAAi/love-cat.gif">
+<img
+class="cat"
+src="https://media.tenor.com/sSsx3z8T8WQAAAAi/love-cat.gif"
+alt="love">
 
 <h2>
-كنت أدري اتحبيني<br>
-أروحلج فدوة عمري بنونتي 🫠💕❤️
+كنت أدري اتحبيني ❤️<br>
+أروحلج فدوة عمري بنونتي 🫠💕
 </h2>
 
 </div>
@@ -117,21 +118,30 @@ src="https://media.tenor.com/sSsx3z8T8WQAAAAi/love-cat.gif">
 <script>
 const noBtn = document.getElementById("no");
 
-noBtn.addEventListener("mouseover", () => {
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
-const x = Math.random() * (window.innerWidth - 150);
-const y = Math.random() * (window.innerHeight - 80);
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
-noBtn.style.position = "fixed";
-noBtn.style.left = x + "px";
-noBtn.style.top = y + "px";
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
 
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
 });
 
-document.getElementById("yes").onclick = () => {
-document.getElementById("question").style.display = "none";
-document.getElementById("message").style.display = "block";
-};
+document.getElementById("yes").addEventListener("click", function(){
+    document.getElementById("question").style.display = "none";
+    document.getElementById("result").style.display = "block";
+});
 </script>
 
 </body>
